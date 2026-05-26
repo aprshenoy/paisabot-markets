@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0F1E33">
+  <title>Markets Dashboard — AI Vartha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ▸ TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left">
+      <span class="topbar-date" id="topbar-date"></span>
+      <span class="topbar-edition">Economic Edition</span>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-langs">
+        <a class="lang-pill active" data-lang="en"  href="https://paisabot.com">EN</a>
+        <a class="lang-pill"        data-lang="ml"  href="https://ml.paisabot.com">ML</a>
+        <a class="lang-pill"        data-lang="hi"  href="https://hi.paisabot.com">HI</a>
+        <a class="lang-pill"        data-lang="tel" href="https://tel.paisabot.com">TE</a>
+      </div>
+      <div class="topbar-social">
+        <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ▸ MARKET TICKER -->
+<div class="market-strip" aria-label="Live market data">
+  <div class="market-label">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+    MARKETS
+  </div>
+  <div class="ticker-track">
+    <div class="ticker-inner" id="ticker-inner">
+      <!-- JS populated -->
+    </div>
+  </div>
+</div>
+
+<!-- ▸ SITE HEADER -->
+<header class="site-header" id="site-header">
+  <div class="wrap">
+    <div class="header-inner">
+      <a class="site-logo home-link" href="https://paisabot.com" rel="home">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="9" fill="#1B2E45"/>
+          <rect x="7"  y="22" width="5"  height="12" rx="2" fill="#C4820A"/>
+          <rect x="14" y="15" width="5"  height="19" rx="2" fill="#C4820A" opacity=".75"/>
+          <rect x="21" y="9"  width="5"  height="25" rx="2" fill="#C4820A" opacity=".5"/>
+          <rect x="28" y="5"  width="5"  height="29" rx="2" fill="#C4820A" opacity=".3"/>
+          <path d="M9.5 19 L17 12 L24 8 L31.5 4.5" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">AI&nbsp;<em>Vartha</em></span>
+          <span class="logo-sub">Economic Intelligence</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="home-link" href="https://paisabot.com">Home</a></li>
+          <li><a href="https://markets.paisabot.com" class="is-active">Markets</a></li>
+          <li><a href="https://paisabot.com/category/policy">Policy</a></li>
+          <li><a href="https://paisabot.com/category/banking">Banking</a></li>
+          <li><a href="https://paisabot.com/category/economy">Economy</a></li>
+          <li><a href="https://paisabot.com/category/global">Global</a></li>
+          <li><a href="https://paisabot.com/category/budget">Budget</a></li>
+          <li><a href="https://paisabot.com/category/opinion">Opinion</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-subscribe" href="https://paisabot.com/subscribe">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Subscribe
+        </a>
+        <button class="hamburger icon-btn" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ▸ BREAKING BAR -->
+<div class="breaking-bar" id="breaking-bar">
+  <div class="breaking-pill">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    Breaking
+  </div>
+  <div class="breaking-scroll">
+    <div class="breaking-inner">
+      <div class="b-item"><a href="#">RBI holds repo rate at 6.5% as inflation eases to 4.2% in April</a></div>
+      <div class="b-item"><a href="#">Adani Group raises ₹4,200 crore via fresh QIP, oversubscribed 3x</a></div>
+      <div class="b-item"><a href="#">Sensex closes above 74,000 for first time this quarter</a></div>
+      <div class="b-item"><a href="#">SEBI tightens F&O norms; lot sizes to double from October</a></div>
+      <div class="b-item"><a href="#">RBI holds repo rate at 6.5% as inflation eases to 4.2% in April</a></div>
+      <div class="b-item"><a href="#">Adani Group raises ₹4,200 crore via fresh QIP, oversubscribed 3x</a></div>
+      <div class="b-item"><a href="#">Sensex closes above 74,000 for first time this quarter</a></div>
+      <div class="b-item"><a href="#">SEBI tightens F&O norms; lot sizes to double from October</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ▸ MAIN DASHBOARD -->
+<main class="site-body">
+
+  <!-- ══ DARK SECTION: hero + index cards ══ -->
+  <section class="mktd-dark">
+    <div class="mktd-wrap">
+
+      <div class="mktd-hero-row">
+        <div class="mktd-hero-text">
+          <p class="mktd-kicker">Live &middot; Equity</p>
+          <h1 class="mktd-hero-h1">Markets Dashboard</h1>
+          <p class="mktd-hero-desc">Real-time Indian equity, commodities, and currency markets — with key indices and movers updated every 15 seconds during trading hours.</p>
+        </div>
+        <div class="mktd-open-status">
+          <span class="mktd-open-dot" id="market-dot"></span>
+          <span id="market-status-text">Markets open &middot; <span class="mktd-clock" id="mktd-clock">--:--:-- IST</span> &middot; Closes 15:30</span>
+        </div>
+      </div>
+
+      <!-- Index cards: 4 Indian + 4 Commodity (always visible) -->
+      <div class="mktd-cards-grid" id="cards-grid">
+        <!-- JS populated -->
+        <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+        <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+        <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+        <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+        <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+        <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+        <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+        <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+      </div>
+
+      <!-- Global markets expand toggle -->
+      <button class="mktd-expand-btn" id="expand-global" aria-expanded="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Global Markets
+        <span class="mktd-expand-hint">NASDAQ &middot; S&amp;P 500 &middot; FTSE 100 &middot; NIKKEI 225</span>
+        <svg class="mktd-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+
+      <!-- Expandable global section -->
+      <div class="mktd-global-section" id="global-section" aria-hidden="true">
+        <div class="mktd-cards-label">Global Indices</div>
+        <div class="mktd-cards-grid" id="global-cards-grid">
+          <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+          <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+          <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+          <div class="mktd-idx-card mktd-idx-skeleton"><div class="skel-block"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ LIGHT SECTION: table + sidebar ══ -->
+  <section class="mktd-light">
+    <div class="mktd-wrap">
+
+      <div class="mktd-layout">
+
+        <!-- ▸ Constituents table -->
+        <div class="mktd-panel">
+          <div class="mktd-panel-hd">
+            <div class="mktd-panel-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--amber);flex-shrink:0"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span>
+                <strong>Nifty 50</strong>
+                <small>Constituents</small>
+              </span>
+            </div>
+            <div class="mktd-tabs" role="tablist">
+              <button class="mktd-tab is-active" data-f="all"     role="tab" aria-selected="true">All</button>
+              <button class="mktd-tab"           data-f="gainers" role="tab" aria-selected="false">Gainers</button>
+              <button class="mktd-tab"           data-f="losers"  role="tab" aria-selected="false">Losers</button>
+              <button class="mktd-tab"           data-f="volume"  role="tab" aria-selected="false">Volume</button>
+            </div>
+          </div>
+          <div class="mktd-tbl-scroll">
+            <table class="mktd-tbl">
+              <thead>
+                <tr>
+                  <th class="mktd-th-l">Stock</th>
+                  <th class="mktd-th-r">LTP (₹)</th>
+                  <th class="mktd-th-r">CHG %</th>
+                  <th class="mktd-th-r">CHG (₹)</th>
+                  <th class="mktd-th-r">Vol</th>
+                  <th class="mktd-th-r">Trend</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-body">
+                <tr><td colspan="6" class="tbl-loading">Loading market data…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mktd-panel-footer">
+            <span id="last-updated-text">—</span>
+          </div>
+        </div>
+
+        <!-- ▸ Sidebar -->
+        <aside class="mktd-sidebar">
+          <div class="mktd-movers" id="gainers-card">
+            <div class="mktd-movers-hd mktd-movers-up">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              Top Gainers
+            </div>
+            <ul class="mktd-movers-list" id="gainers-list"></ul>
+          </div>
+          <div class="mktd-movers" id="losers-card">
+            <div class="mktd-movers-hd mktd-movers-dn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              Top Losers
+            </div>
+            <ul class="mktd-movers-list" id="losers-list"></ul>
+          </div>
+        </aside>
+
+      </div><!-- /.mktd-layout -->
+    </div><!-- /.mktd-wrap -->
+  </section>
+
+</main>
+
+<!-- ▸ FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div class="footer-logo-block">
+          <span class="footer-logo-name">AI&nbsp;<em>Vartha</em></span>
+          <p class="footer-desc">Trusted economic and financial news in your language, powered by AI translation and an editorial team of veteran journalists.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Sections</p>
+          <nav class="footer-links">
+            <a href="https://markets.paisabot.com">Markets Dashboard</a>
+            <a href="https://paisabot.com/category/policy">Policy</a>
+            <a href="https://paisabot.com/category/banking">Banking</a>
+            <a href="https://paisabot.com/category/economy">Economy</a>
+            <a href="https://paisabot.com/category/global">Global</a>
+            <a href="https://paisabot.com/category/opinion">Opinion</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-title">Tools</p>
+          <nav class="footer-links">
+            <a href="https://paisabot.com/stock-analysis">Stock Analysis</a>
+            <a href="https://paisabot.com/subscribe">Newsletter</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-title">About</p>
+          <nav class="footer-links">
+            <a href="https://paisabot.com/about">About AI Vartha</a>
+            <a href="https://paisabot.com/editorial-policy">Editorial Policy</a>
+            <a href="https://paisabot.com/privacy-policy">Privacy Policy</a>
+            <a href="https://paisabot.com/disclaimer">Disclaimer</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap">
+      <span>&copy; <span id="footer-year"></span> <a href="https://paisabot.com">AI Vartha</a>. All rights reserved.</span>
+      <span>Available in <span style="color:var(--amber-2);font-weight:700">EN · ML · HI · TE</span></span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- Mobile nav overlay -->
+<div class="mob-nav" id="mob-nav" aria-hidden="true">
+  <div class="mob-nav-inner">
+    <button class="mob-nav-close" id="mob-nav-close" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <ul class="mob-nav-list">
+      <li><a class="home-link" href="https://paisabot.com">Home</a></li>
+      <li><a href="https://markets.paisabot.com" class="is-active">Markets</a></li>
+      <li><a href="https://paisabot.com/category/policy">Policy</a></li>
+      <li><a href="https://paisabot.com/category/banking">Banking</a></li>
+      <li><a href="https://paisabot.com/category/economy">Economy</a></li>
+      <li><a href="https://paisabot.com/category/global">Global</a></li>
+      <li><a href="https://paisabot.com/category/budget">Budget</a></li>
+      <li><a href="https://paisabot.com/category/opinion">Opinion</a></li>
+    </ul>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
